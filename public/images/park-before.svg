@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" fill="none">
+  <defs>
+    <linearGradient id="overcast" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#CBD5E1"/>
+      <stop offset="100%" stop-color="#E2E8F0"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="720" fill="url(#overcast)"/>
+  <!-- Weathered compound wall -->
+  <rect x="0" y="250" width="1200" height="160" fill="#94A3B8"/>
+  <path d="M0 320 L400 315 L850 325 L1200 318" stroke="#64748B" stroke-width="3" opacity="0.5"/>
+  <!-- Dry patchy terrain -->
+  <rect x="0" y="410" width="1200" height="310" fill="#A89F91"/>
+  <ellipse cx="320" cy="520" rx="220" ry="60" fill="#8C8273" opacity="0.6"/>
+  <ellipse cx="880" cy="560" rx="260" ry="70" fill="#7D8C69" opacity="0.45"/>
+  <!-- Overgrown scrub & dry trees -->
+  <g fill="#57534E" opacity="0.75">
+    <path d="M180 415 L195 210 L215 210 L205 415 Z"/>
+    <path d="M920 420 L935 190 L955 190 L945 420 Z"/>
+  </g>
+  <g fill="#6B7280" opacity="0.65">
+    <circle cx="205" cy="185" r="90"/><circle cx="155" cy="215" r="65"/><circle cx="945" cy="170" r="95"/>
+  </g>
+  <!-- Broken concrete path & tilted bench -->
+  <polygon points="360,720 490,410 660,410 810,720" fill="#9CA3AF"/>
+  <path d="M440 530 L575 510 M520 620 L690 605 M470 465 L590 475" stroke="#475569" stroke-width="4"/>
+  <!-- Rusted tilted fence -->
+  <g stroke="#78350F" stroke-width="5" opacity="0.8">
+    <line x1="90" y1="360" x2="80" y2="465"/><line x1="210" y1="370" x2="225" y2="470"/>
+    <line x1="330" y1="365" x2="320" y2="465"/><line x1="80" y1="390" x2="335" y2="395"/>
+  </g>
+  <!-- Damaged bench -->
+  <g transform="translate(760,460) rotate(5)">
+    <rect x="0" y="0" width="170" height="18" rx="3" fill="#64748B"/>
+    <rect x="20" y="18" width="14" height="44" fill="#475569"/>
+    <rect x="135" y="18" width="14" height="44" fill="#475569"/>
+  </g>
+  <!-- Dry weed clumps -->
+  <g stroke="#65A30D" stroke-width="4" opacity="0.45" stroke-linecap="round">
+    <path d="M180 560 L165 520 M180 560 L190 515 M180 560 L205 530"/>
+    <path d="M980 580 L965 535 M980 580 L995 530 M980 580 L1010 545"/>
+  </g>
+</svg>

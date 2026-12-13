@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" fill="none">
+  <rect width="1200" height="720" fill="#E2E8F0"/>
+  <rect x="0" y="240" width="1200" height="170" fill="#CBD5E1"/>
+  <!-- Faded wall lines -->
+  <rect x="0" y="410" width="1200" height="310" fill="#B8ADA0"/>
+  <ellipse cx="600" cy="560" rx="440" ry="85" fill="#9E9284" opacity="0.55"/>
+  <!-- Rusted old swing frame -->
+  <g stroke="#78350F" stroke-width="10" stroke-linecap="round">
+    <line x1="420" y1="530" x2="480" y2="290"/><line x1="540" y1="530" x2="480" y2="290"/>
+    <line x1="740" y1="530" x2="680" y2="290"/><line x1="620" y1="530" x2="680" y2="290"/>
+    <line x1="475" y1="290" x2="685" y2="290"/>
+  </g>
+  <line x1="550" y1="290" x2="550" y2="435" stroke="#475569" stroke-width="3"/>
+  <line x1="600" y1="290" x2="600" y2="455" stroke="#475569" stroke-width="3"/>
+  <rect x="538" y="435" width="75" height="10" transform="rotate(8 538 435)" fill="#64748B"/>
+</svg>

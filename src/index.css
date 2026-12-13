@@ -1,0 +1,82 @@
+@import "tailwindcss";
+@import "leaflet/dist/leaflet.css";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-serif: "Fraunces", Georgia, serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-emerald-deep: #064E3B;
+  --color-emerald-mid: #065F46;
+  --color-emerald-vivid: #059669;
+  --color-navy-deep: #0F172A;
+  --color-navy-mid: #1E3A5F;
+  --color-amber-warm: #D97706;
+  --color-amber-glow: #F59E0B;
+  --color-ivory-bg: #F8FAF7;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    background-color: #F8FAF7;
+    color: #0F172A;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: #F8FAF7;
+    color: #0F172A;
+    overflow-x: hidden;
+  }
+}
+
+/* Custom subtle grid texture for civic blueprint backdrops */
+.civic-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(6, 78, 59, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(6, 78, 59, 0.04) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+/* Creative Garden-City sunlit ambient canvas */
+.namma-canvas {
+  background-color: #F6FAF5;
+  background-image:
+    radial-gradient(circle at 8% 0%, rgba(16, 185, 129, 0.13) 0%, transparent 40%),
+    radial-gradient(circle at 92% 4%, rgba(245, 158, 11, 0.12) 0%, transparent 36%),
+    radial-gradient(circle at 50% 60%, rgba(20, 184, 166, 0.05) 0%, transparent 50%),
+    radial-gradient(circle at 85% 98%, rgba(29, 78, 216, 0.06) 0%, transparent 40%);
+}
+
+/* Signature brand accent line inspired by sunrise saffron, garden emerald & lake blue */
+.namma-ribbon {
+  background: linear-gradient(90deg, #E11D48 0%, #F59E0B 34%, #059669 68%, #1D4ED8 100%);
+}
+
+/* Deep canopy hero backdrop with golden sunrise halo */
+.namma-hero-banner {
+  background-color: #042F2E;
+  background-image:
+    radial-gradient(circle at 88% 12%, rgba(251, 191, 36, 0.26) 0%, transparent 42%),
+    radial-gradient(circle at 14% 88%, rgba(16, 185, 129, 0.28) 0%, transparent 52%),
+    linear-gradient(135deg, #022C22 0%, #065F46 48%, #0F4C5C 100%);
+}
+
+/* Custom scrollbar for clean editorial cards */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #F1F5F2;
+}
+::-webkit-scrollbar-thumb {
+  background: #CBD5E1;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #94A3B8;
+}

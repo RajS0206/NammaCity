@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" fill="none">
+  <defs>
+    <radialGradient id="warmGlow" cx="50%" cy="45%" r="55%">
+      <stop offset="0%" stop-color="#FDE68A" stop-opacity="0.9"/>
+      <stop offset="55%" stop-color="#F59E0B" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#0F172A" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="720" fill="#0F172A"/>
+  <!-- Illuminated mural passage walls -->
+  <polygon points="0,0 320,170 320,520 0,720" fill="#064E3B"/>
+  <polygon points="1200,0 880,170 880,520 1200,720" fill="#1E3A5F"/>
+  <rect x="320" y="170" width="560" height="350" fill="#134E4A"/>
+  <!-- Bright botanical mural accents -->
+  <circle cx="150" cy="340" r="65" fill="#10B981" opacity="0.4"/>
+  <circle cx="1050" cy="340" r="65" fill="#F59E0B" opacity="0.4"/>
+  <!-- Clean lit floor -->
+  <polygon points="0,720 320,520 880,520 1200,720" fill="#E7E5E4"/>
+  <rect width="1200" height="720" fill="url(#warmGlow)"/>
+  <!-- Overhead warm amber LED arch ribs -->
+  <g stroke="#FBBF24" stroke-width="8">
+    <path d="M160 95 L1040 95"/>
+    <path d="M270 150 L930 150"/>
+    <path d="M355 200 L845 200"/>
+  </g>
+  <!-- Safe pedestrians -->
+  <g fill="#0F172A">
+    <circle cx="560" cy="485" r="12"/><rect x="550" y="500" width="20" height="48" rx="7"/>
+    <circle cx="620" cy="492" r="11"/><rect x="611" y="505" width="18" height="44" rx="6"/>
+  </g>
+</svg>

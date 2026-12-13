@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" fill="none">
+  <defs>
+    <linearGradient id="streetSky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#DBEAFE"/>
+      <stop offset="100%" stop-color="#FEF3C7"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="720" fill="url(#streetSky)"/>
+  <!-- Architectural storefronts -->
+  <rect x="0" y="100" width="250" height="410" fill="#1E3A5F"/>
+  <rect x="950" y="120" width="250" height="390" fill="#1E3A5F"/>
+  <g fill="#FDE68A" opacity="0.65">
+    <rect x="35" y="160" width="60" height="75" rx="4"/><rect x="130" y="160" width="60" height="75" rx="4"/>
+    <rect x="995" y="175" width="60" height="75" rx="4"/><rect x="1090" y="175" width="60" height="75" rx="4"/>
+  </g>
+  <!-- Shaded avenue trees -->
+  <circle cx="290" cy="240" r="120" fill="#065F46"/><circle cx="910" cy="240" r="120" fill="#065F46"/>
+  <rect x="280" y="310" width="22" height="170" fill="#5C3A21"/><rect x="900" y="310" width="22" height="170" fill="#5C3A21"/>
+  <!-- Roadway + tactile zebra crossing -->
+  <rect x="0" y="480" width="1200" height="240" fill="#334155"/>
+  <g fill="#F8FAF7" opacity="0.9">
+    <polygon points="440,560 510,560 490,610 420,610"/>
+    <polygon points="545,560 615,560 605,610 535,610"/>
+    <polygon points="650,560 720,560 720,610 650,610"/>
+  </g>
+  <!-- Wide TenderSURE granite footpath left & right -->
+  <polygon points="0,465 440,465 360,720 0,720" fill="#E7E5E4"/>
+  <polygon points="760,465 1200,465 1200,720 840,720" fill="#E7E5E4"/>
+  <!-- Tactile amber warning strip -->
+  <polygon points="365,465 390,465 310,720 280,720" fill="#F59E0B"/>
+  <!-- Stormwater bioswale green planters -->
+  <polygon points="270,480 340,480 285,630 215,630" fill="#059669"/>
+  <polygon points="860,480 930,480 985,630 915,630" fill="#059669"/>
+  <!-- Warm pedestrian streetlamps -->
+  <rect x="330" y="250" width="8" height="215" fill="#0F172A"/>
+  <circle cx="334" cy="246" r="14" fill="#F59E0B"/><circle cx="334" cy="246" r="34" fill="#FDE68A" opacity="0.35"/>
+  <rect x="860" y="250" width="8" height="215" fill="#0F172A"/>
+  <circle cx="864" cy="246" r="14" fill="#F59E0B"/><circle cx="864" cy="246" r="34" fill="#FDE68A" opacity="0.35"/>
+</svg>

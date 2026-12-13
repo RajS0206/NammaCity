@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" fill="none">
+  <rect width="1200" height="720" fill="#E2E8F0"/>
+  <!-- Urban buildings left/right -->
+  <rect x="0" y="90" width="260" height="420" fill="#94A3B8"/>
+  <rect x="940" y="110" width="260" height="400" fill="#94A3B8"/>
+  <!-- Overhead tangled utility wires -->
+  <g stroke="#334155" stroke-width="2" opacity="0.6">
+    <path d="M250 180 Q600 245 950 175" fill="none"/>
+    <path d="M250 198 Q600 265 950 192" fill="none"/>
+  </g>
+  <!-- Asphalt road & broken unshaded footpath -->
+  <polygon points="0,500 1200,500 1200,720 0,720" fill="#475569"/>
+  <polygon points="0,470 430,470 340,720 0,720" fill="#9CA3AF"/>
+  <!-- Cracks and broken slabs -->
+  <path d="M70 530 L165 550 L140 620 M210 590 L290 610 M110 660 L230 680" stroke="#334155" stroke-width="4"/>
+  <ellipse cx="470" cy="610" rx="110" ry="26" fill="#64748B" opacity="0.7"/>
+  <!-- Concrete barriers / clutter -->
+  <rect x="260" y="450" width="75" height="48" rx="4" fill="#CBD5E1" stroke="#64748B" stroke-width="3"/>
+  <rect x="850" y="455" width="90" height="45" rx="4" fill="#CBD5E1" stroke="#64748B" stroke-width="3"/>
+</svg>

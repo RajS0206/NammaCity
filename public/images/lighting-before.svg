@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" fill="none">
+  <rect width="1200" height="720" fill="#0F172A"/>
+  <!-- Concrete underpass walls -->
+  <polygon points="0,0 320,170 320,520 0,720" fill="#1E293B"/>
+  <polygon points="1200,0 880,170 880,520 1200,720" fill="#1E293B"/>
+  <rect x="320" y="170" width="560" height="350" fill="#020617"/>
+  <polygon points="0,720 320,520 880,520 1200,720" fill="#334155"/>
+  <circle cx="600" cy="340" r="95" fill="#1E293B" opacity="0.45"/>
+</svg>

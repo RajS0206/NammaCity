@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" fill="none">
+  <defs>
+    <linearGradient id="skyLake" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#DDF3EB"/>
+      <stop offset="55%" stop-color="#FEF3C7"/>
+      <stop offset="100%" stop-color="#FDE68A"/>
+    </linearGradient>
+    <linearGradient id="waterLake" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0F766E"/>
+      <stop offset="50%" stop-color="#0D9488"/>
+      <stop offset="100%" stop-color="#1E3A5F"/>
+    </linearGradient>
+    <linearGradient id="deckWood" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#B47B48"/>
+      <stop offset="100%" stop-color="#78492A"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="720" fill="url(#skyLake)"/>
+  <circle cx="880" cy="185" r="74" fill="#F59E0B" opacity="0.32"/>
+  <circle cx="880" cy="185" r="44" fill="#FBBF24" opacity="0.85"/>
+  <!-- Distant Bengaluru treeline & low-rise silhouette -->
+  <g fill="#1E3A5F" opacity="0.22">
+    <rect x="650" y="210" width="60" height="80" rx="4"/>
+    <rect x="725" y="190" width="85" height="100" rx="4"/>
+    <rect x="825" y="220" width="55" height="70" rx="4"/>
+    <rect x="920" y="195" width="90" height="95" rx="4"/>
+    <rect x="1030" y="215" width="75" height="75" rx="4"/>
+  </g>
+  <!-- Water body -->
+  <path d="M0 280 Q400 265 1200 285 L1200 720 L0 720 Z" fill="url(#waterLake)"/>
+  <!-- Sun reflection -->
+  <g opacity="0.45" fill="#FDE68A">
+    <ellipse cx="880" cy="320" rx="95" ry="6"/>
+    <ellipse cx="875" cy="350" rx="135" ry="7"/>
+    <ellipse cx="885" cy="390" rx="170" ry="8"/>
+    <ellipse cx="860" cy="435" rx="115" ry="6"/>
+  </g>
+  <!-- Wetland reed island -->
+  <path d="M580 390 Q710 345 860 395 Q760 420 580 390 Z" fill="#065F46"/>
+  <g stroke="#34D399" stroke-width="3" stroke-linecap="round">
+    <line x1="630" y1="390" x2="625" y2="352"/><line x1="646" y1="388" x2="650" y2="348"/>
+    <line x1="670" y1="385" x2="668" y2="342"/><line x1="692" y1="384" x2="698" y2="346"/>
+    <line x1="720" y1="385" x2="723" y2="350"/><line x1="755" y1="388" x2="760" y2="355"/>
+  </g>
+  <!-- Lush green landscaped embankment -->
+  <path d="M0 245 Q280 285 480 430 L0 720 Z" fill="#064E3B"/>
+  <path d="M0 285 Q240 320 430 460 L0 720 Z" fill="#047857"/>
+  <!-- Timber lakefront boardwalk -->
+  <polygon points="0,470 520,380 1200,590 1200,720 0,720" fill="url(#deckWood)"/>
+  <g stroke="#5C351D" stroke-width="2" opacity="0.45">
+    <line x1="0" y1="510" x2="640" y2="416"/><line x1="0" y1="560" x2="800" y2="466"/>
+    <line x1="0" y1="615" x2="960" y2="516"/><line x1="0" y1="675" x2="1120" y2="566"/>
+  </g>
+  <!-- Protective sleek railing & warm solar bollards -->
+  <polyline points="80,456 520,380 1120,565" stroke="#F8FAF7" stroke-width="4" opacity="0.85"/>
+  <g fill="#F59E0B">
+    <circle cx="240" cy="430" r="8"/><circle cx="480" cy="388" r="8"/><circle cx="760" cy="458" r="8"/><circle cx="1010" cy="532" r="8"/>
+  </g>
+  <g fill="#FDE68A" opacity="0.35">
+    <circle cx="240" cy="430" r="24"/><circle cx="480" cy="388" r="24"/><circle cx="760" cy="458" r="24"/><circle cx="1010" cy="532" r="24"/>
+  </g>
+  <!-- Rain tree canopy left -->
+  <circle cx="120" cy="180" r="140" fill="#065F46"/><circle cx="230" cy="210" r="105" fill="#047857"/>
+  <circle cx="70" cy="230" r="95" fill="#10B981" opacity="0.5"/>
+  <path d="M110 430 L130 220 L150 220 L145 435 Z" fill="#452719"/>
+  <!-- Walkers / cyclists silhouettes -->
+  <g fill="#0F172A">
+    <circle cx="525" cy="405" r="10"/><rect x="517" y="418" width="16" height="36" rx="6"/>
+    <circle cx="556" cy="412" r="9"/><rect x="549" y="424" width="14" height="32" rx="6"/>
+    <circle cx="715" cy="470" r="10"/><rect x="707" y="483" width="16" height="38" rx="6"/>
+  </g>
+</svg>
