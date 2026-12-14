@@ -404,9 +404,28 @@ export function CivicFeedPage() {
                       <h3 className="mt-1.5 text-lg font-bold text-slate-950">
                         {post.title}
                       </h3>
-                      <p className="mt-2 text-sm leading-relaxed text-slate-700">
-                        {post.content}
-                      </p>
+                      {(() => {
+                        const parts = post.content.split(/\s*(?:—\s*)?Proposed idea:\s*/i)
+                        if (parts.length > 1) {
+                          const [problemPart, ...ideaParts] = parts
+                          return (
+                            <div className="mt-2 space-y-1.5 text-sm leading-relaxed text-slate-700">
+                              <p className="whitespace-pre-line">{problemPart.trim()}</p>
+                              <p className="whitespace-pre-line">
+                                <span className="font-semibold text-emerald-900">
+                                  Proposed idea:{' '}
+                                </span>
+                                {ideaParts.join('Proposed idea: ').trim()}
+                              </p>
+                            </div>
+                          )
+                        }
+                        return (
+                          <p className="mt-2 whitespace-pre-line text-sm leading-relaxed text-slate-700">
+                            {post.content}
+                          </p>
+                        )
+                      })()}
 
                       {(() => {
                         const linkedProposal = post.proposalId

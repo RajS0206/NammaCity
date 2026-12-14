@@ -1,8 +1,8 @@
 import { motion } from 'framer-motion'
 import {
   AlertTriangle,
+  ArrowRight,
   CheckCircle2,
-  ExternalLink,
   Heart,
   Loader2,
   LocateFixed,
@@ -10,6 +10,7 @@ import {
   MapPin,
   Pencil,
   SearchCheck,
+  X,
 } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
@@ -30,7 +31,7 @@ import { reverseGeocodeCoordinates } from '../services/locationService'
 type DuplicateStatus = 'idle' | 'checking' | 'found' | 'none' | 'error'
 
 export function CreateProposalPage() {
-  const { state, createProposal } = useCivic()
+  const { state, createProposal, toggleProposalLike } = useCivic()
 
   // Section 1: Problem Details
   const [title, setTitle] = useState('')
@@ -67,6 +68,10 @@ export function CreateProposalPage() {
   // Submission State
   const [errorMsg, setErrorMsg] = useState('')
   const [submittedProposalId, setSubmittedProposalId] = useState<string | null>(null)
+  const [previewProposalId, setPreviewProposalId] = useState<string | null>(null)
+  const previewProposal = previewProposalId
+    ? state.proposals.find((p) => p.id === previewProposalId) ?? null
+    : null
 
   // Debounced Duplicate Check
   useEffect(() => {
@@ -491,15 +496,14 @@ export function CreateProposalPage() {
                           </span>
                         </div>
 
-                        <Link
-                          to={`/proposals/${match.id}`}
-                          target="_blank"
-                          rel="noreferrer"
+                        <button
+                          type="button"
+                          onClick={() => setPreviewProposalId(match.id)}
                           className="inline-flex items-center gap-1 font-bold text-emerald-800 hover:underline"
                         >
                           View Details
-                          <ExternalLink className="h-3 w-3" />
-                        </Link>
+                          <ArrowRight className="h-3 w-3" />
+                        </button>
                       </div>
                     </div>
                   ))}
@@ -789,6 +793,122 @@ export function CreateProposalPage() {
           </button>
         </div>
       </form>
+
+      {/* Similar Proposal Quick Details Modal */}
+      {previewProposal && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-slate-950/55 p-4 backdrop-blur-xs"
+          onClick={() => setPreviewProposalId(null)}
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="my-8 w-full max-w-2xl overflow-hidden rounded-3xl bg-white shadow-2xl"
+          >
+            <div className="flex items-start justify-between gap-3 border-b border-slate-100 p-5 sm:p-6">
+              <div className="space-y-1.5">
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="rounded-full bg-emerald-50 px-2.5 py-0.5 text-[10px] font-bold text-emerald-900">
+                    {previewProposal.category}
+                  </span>
+                  <StageBadge stage={previewProposal.stage} />
+                </div>
+                <h3 className="font-serif text-xl font-bold text-slate-950">
+                  {previewProposal.title}
+                </h3>
+                <p className="inline-flex items-center gap-1 text-xs font-medium text-amber-800">
+                  <MapPin className="h-3.5 w-3.5" />
+                  {previewProposal.address?.streetAddress || previewProposal.locationName} ({previewProposal.ward})
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setPreviewProposalId(null)}
+                aria-label="Close preview"
+                className="rounded-lg p-1.5 text-slate-400 hover:bg-slate-100 hover:text-slate-700"
+              >
+                <X className="h-4 w-4" />
+              </button>
+            </div>
+
+            <div className="space-y-4 p-5 sm:p-6">
+              {(previewProposal.afterImage || previewProposal.beforeImage) && (
+                <div className="grid gap-3 sm:grid-cols-2">
+                  {previewProposal.afterImage && (
+                    <div className="relative overflow-hidden rounded-2xl border border-emerald-200 bg-slate-100">
+                      <span className="absolute top-2 left-2 rounded-full bg-emerald-900/90 px-2.5 py-0.5 text-[10px] font-bold text-white uppercase">
+                        Suggested Photo
+                      </span>
+                      <img
+                        src={previewProposal.afterImage}
+                        alt={`${previewProposal.title} — Suggested`}
+                        className="h-44 w-full object-cover"
+                      />
+                    </div>
+                  )}
+                  {previewProposal.beforeImage && (
+                    <div className="relative overflow-hidden rounded-2xl border border-slate-200 bg-slate-100">
+                      <span className="absolute top-2 left-2 rounded-full bg-slate-900/85 px-2.5 py-0.5 text-[10px] font-bold text-white uppercase">
+                        Original Photo
+                      </span>
+                      <img
+                        src={previewProposal.beforeImage}
+                        alt={`${previewProposal.title} — Original`}
+                        className="h-44 w-full object-cover"
+                      />
+                    </div>
+                  )}
+                </div>
+              )}
+
+              <div className="space-y-2 text-sm leading-relaxed text-slate-700">
+                <p>{previewProposal.problemDescription}</p>
+                {previewProposal.suggestedImprovements && (
+                  <p className="rounded-2xl border border-emerald-100 bg-emerald-50/60 p-3 text-xs leading-relaxed text-emerald-950">
+                    <span className="font-bold">Proposed idea: </span>
+                    {previewProposal.suggestedImprovements}
+                  </p>
+                )}
+              </div>
+
+              <div className="flex flex-wrap items-center justify-between gap-3 border-t border-slate-100 pt-4">
+                <button
+                  type="button"
+                  onClick={() => toggleProposalLike(previewProposal.id)}
+                  className={`inline-flex items-center gap-1.5 rounded-xl px-4 py-2 text-xs font-bold transition ${
+                    previewProposal.likedByMe
+                      ? 'bg-rose-600 text-white'
+                      : 'border border-rose-200 bg-rose-50 text-rose-800 hover:bg-rose-100'
+                  }`}
+                >
+                  <Heart
+                    className={`h-3.5 w-3.5 ${previewProposal.likedByMe ? 'fill-white' : ''}`}
+                  />
+                  {previewProposal.likedByMe
+                    ? `Supported (${previewProposal.likes})`
+                    : `Support Existing (${previewProposal.likes})`}
+                </button>
+
+                <div className="flex items-center gap-2">
+                  <Link
+                    to={`/proposals/${previewProposal.id}`}
+                    className="inline-flex items-center gap-1 rounded-xl border border-slate-300 bg-white px-4 py-2 text-xs font-bold text-slate-800 hover:bg-slate-50"
+                  >
+                    Open Full Page
+                    <ArrowRight className="h-3.5 w-3.5" />
+                  </Link>
+                  <button
+                    type="button"
+                    onClick={() => setPreviewProposalId(null)}
+                    className="rounded-xl bg-emerald-900 px-4 py-2 text-xs font-bold text-white hover:bg-emerald-800"
+                  >
+                    Back to My Proposal
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   )
 }

@@ -754,7 +754,7 @@ export function CivicProvider({ children }: { children: React.ReactNode }) {
       locationName: input.locationName.trim(),
       ward: input.ward.trim(),
       title: input.title.trim(),
-      content: `${input.problemDescription.trim()} — Proposed idea: ${input.suggestedImprovements.trim()}`,
+      content: `${input.problemDescription.trim()}\nProposed idea: ${input.suggestedImprovements.trim()}`,
       image: input.beforeImage,
       createdAt: nowIso,
       likes: 1,
@@ -839,7 +839,7 @@ export function CivicProvider({ children }: { children: React.ReactNode }) {
         return {
           ...f,
           title: input.title.trim(),
-          content: `${input.problemDescription.trim()} — Proposed idea: ${input.suggestedImprovements.trim()}`,
+          content: `${input.problemDescription.trim()}\nProposed idea: ${input.suggestedImprovements.trim()}`,
           locationName: input.locationName.trim(),
           ward: input.ward.trim(),
         }
@@ -868,7 +868,7 @@ export function CivicProvider({ children }: { children: React.ReactNode }) {
         void supabaseUpsertFeedPost({
           ...linkedFeed,
           title: input.title.trim(),
-          content: `${input.problemDescription.trim()} — Proposed idea: ${input.suggestedImprovements.trim()}`,
+          content: `${input.problemDescription.trim()}\nProposed idea: ${input.suggestedImprovements.trim()}`,
           locationName: input.locationName.trim(),
           ward: input.ward.trim(),
         })
